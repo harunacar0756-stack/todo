@@ -1,0 +1,96 @@
+.navx {
+  height: 60px; 
+   display: flex;
+  gap: 50px;
+  padding: 10px 50px;
+  align-items: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navx a {
+  position: relative;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+  padding-bottom: 5px;
+}
+
+.navx a:hover {
+  color: rgb(55, 0, 255);
+}
+
+.navx a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(55, 0, 255);
+  transform-origin: center;
+  transition: transform 0.3s ease-out;
+}
+
+.navx a:hover::after {
+  transform: scaleX(1);
+}
+
+.navx.dark {
+  background-color: #222;
+}
+
+.navx.dark a {
+  color: #fff;
+}
+
+.navx:not(.dark) {
+  background-color: #000;
+}
+
+.navx:not(.dark) a {
+  color: #fff;
+}
+
+.dark-toggle {
+  margin-left: auto;
+  padding: 5px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.navx.dark .dark-toggle {
+  background-color: #333;
+  color: #fff;
+}
+
+.navx:not(.dark) .dark-toggle {
+  background-color: #fff;
+  color: #000;
+}
+
+.dark-toggle:hover {
+  transform: scale(1.1);
+}
+
+select {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode select {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+select:hover {
+  transform: scale(1.05);
+}
